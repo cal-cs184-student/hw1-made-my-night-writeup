@@ -1,29 +1,69 @@
 <html>
 	<head>
-		<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=default'></script>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+		<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]] }, svg: { fontCache: "global" } };</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;700;900&display=swap" rel="stylesheet">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<style>
-			h1 {
-				text-align: center;
-			}
-
-			.container {
-				margin: 0 auto;
-				padding: 60px 20%;
-			}
-
-			figure {
-				text-align: center;
-			}
-
-			img {
-				display: inline-block;
-			}
-
-			body {
-				font-family: 'Inter', sans-serif;
-			}
+			:root { --ink: #3d352e; --muted: #7a6f64; --paper: #faf6ee; --card: #f3ebdc; --line: #3d352e33; --accent: #7f9a5e; --accent-deep: #5d7543; --accent-soft: #e3ead3; }
+			* { box-sizing: border-box; }
+			html { scroll-behavior: smooth; }
+			body { margin: 0; color: var(--ink); background: #ebe3d3; font: 400 17px/1.75 "Zen Maru Gothic", sans-serif; }
+			.container { max-width: 940px; margin: 32px auto; padding: 48px clamp(20px, 5vw, 64px) 64px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 18px; box-shadow: 8px 10px 0 #3d352e1a; }
+			h1 { text-align: left; font-weight: 300; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.01em; }
+			h1 + div { color: var(--muted); font-size: 0.95rem; text-align: left !important; }
+			h2 { margin: 3rem 0 1rem; padding-top: 1.2rem; border-top: 1.5px dashed var(--line); font-weight: 900; font-size: 1.6rem; display: flex; gap: 12px; align-items: center; scroll-margin-top: 20px; }
+			h2::before { content: ""; width: 12px; height: 12px; flex: none; background: var(--accent); transform: rotate(45deg); }
+			h3 { margin: 2rem 0 0.6rem; font-weight: 900; font-size: 1.15rem; color: var(--accent-deep); scroll-margin-top: 20px; }
+			p, li { max-width: 72ch; }
+			a { color: var(--accent-deep); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+			code { font: 600 0.86em ui-monospace, "SF Mono", Menlo, monospace; padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-deep); }
+			pre { overflow-x: auto; padding: 14px 16px; background: #2f2a25; color: #f3ebdc; border-radius: 10px; }
+			pre code { background: none; color: inherit; padding: 0; }
+			ol li, ul li { margin-bottom: 0.4rem; }
+			img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+			figure { margin: 1.5rem auto; text-align: center; }
+			figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
+			table { width: 100%; table-layout: fixed; margin: 1.5rem auto; border-spacing: 14px 10px; }
+			td { vertical-align: top; }
+			td img { width: 100%; }
+			th, td[style*="padding"] { font-variant-numeric: tabular-nums; }
+			table[style*="text-align: right"] { width: auto; table-layout: auto; background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; padding: 6px 4px; border-spacing: 0; }
+			.wu-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 10px 0 24px; font-size: 0.9rem; }
+			.wu-head a { display: inline-block; padding: 4px 14px; border: 1.5px solid var(--ink); border-radius: 999px; text-decoration: none; background: var(--accent-soft); font-weight: 700; }
+			.wu-head a:hover { background: var(--accent); color: #fff; }
+			.wu-toc { margin: 0 0 8px; padding: 14px 18px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; }
+			.wu-toc strong { display: block; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+			.wu-toc ol { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 32px; }
+			.wu-toc li { margin: 0 0 4px; break-inside: avoid; }
+			.wu-toc a { text-decoration: none; }
+			.wu-toc a:hover { text-decoration: underline; }
+			@media (max-width: 640px) { .container { margin: 0; border-radius: 0; border-width: 0; } .wu-toc ol { columns: 1; } table, tbody, tr, td { display: block; width: 100%; } }
+			@media print { body { background: #fff; } .container { margin: 0; border: 0; box-shadow: none; padding: 0 4%; } .wu-toc { display: none; } figure, tr { break-inside: avoid; } h2, h3 { break-after: avoid; } }
 		</style>
+		<script>
+			// Turn the two plain links into buttons and add a contents list built from the section headings.
+			document.addEventListener("DOMContentLoaded", function () {
+				var c = document.querySelector(".container"); if (!c) return;
+				var links = c.querySelectorAll(":scope > a");
+				if (links.length >= 2) {
+					var head = document.createElement("div"); head.className = "wu-head";
+					links.forEach(function (a) { head.appendChild(a); });
+					var br = c.querySelectorAll(":scope > br");
+					br.forEach(function (b) { b.remove(); });
+					Array.from(c.childNodes).forEach(function (n) { if (n.nodeType === 3 && /Link to/.test(n.textContent)) n.remove(); });
+					links[0].textContent = "Live page"; links[1].textContent = "Code on GitHub";
+					var after = c.querySelector(":scope > h1 + div"); (after || c.firstChild).after(head);
+				}
+				var hs = c.querySelectorAll("h2"); if (hs.length < 3) return;
+				var toc = document.createElement("nav"); toc.className = "wu-toc";
+				toc.innerHTML = "<strong>Contents</strong><ol></ol>";
+				hs.forEach(function (h, i) { h.id = h.id || "s" + i; var li = document.createElement("li"); li.innerHTML = '<a href="#' + h.id + '"></a>'; li.firstChild.textContent = h.textContent; toc.querySelector("ol").appendChild(li); });
+				hs[0].before(toc);
+			});
+		</script>
 	</head>
 	<body>
 		<div class="container">
